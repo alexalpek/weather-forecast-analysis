@@ -1,0 +1,51 @@
+-- Projectmunka I: Sopron 2025, GFS precipitation data-quality diagnostics
+-- Motivation: strong drop in forecast precipitation volume at lead days 4-7.
+-- Related external issue: https://github.com/open-meteo/open-meteo/issues/1994
+-- This issue documents an archived GFS precipitation de-averaging problem;
+-- its applicability to this exact dataset remains a hypothesis until validated.
+-- All queries operate on observation-matched hours only.
+
+-- Q1: forecast distribution by lead time: how many nonzero and heavier forecasts?
+SELECT
+    f.LEAD_TIME_HOURS / 24 AS FORECAST_DAY,
+    COUNT(*) AS MATCHED_HOURS,
+    ROUND(SUM(f.PREDICTED_VALUE), 1) AS FORECAST_SUM_MM,
+    ROUND(SUM(o.OBSERVED_VALUE), 1) AS OBSERVED_SUM_MM,
+    SUM(CASE WHEN f.PREDICTED_VALUE = 0 THEN 1 ELSE 0 END) AS ZERO_FORECAST_HOURS,
+    SUM(CASE WHEN f.PREDICTED_VALUE >= 0.1 THEN 1 ELSE 0 END) AS FORECAST_GE_0_1_MM,
+    SUM(CASE WHEN f.PREDICTED_VALUE >= 0.5 THEN 1 ELSE 0 END) AS FORECAST_GE_0_5_MM,
+    SUM(CASE WHEN f.PREDICTED_VALUE >= 1 THEN 1 ELSE 0 END) AS FORECAST_GE_1_MM,
+    SUM(CASE WHEN f.PREDICTED_VALUE >= 2 THEN 1 ELSE 0 END) AS FORECAST_GE_2_MM,
+    ROUND(MAX(f.PREDICTED_VALUE), 3) AS MAX_FORECAST_MM
+FROM FORECAST_VALUE f
+JOIN FORECAST_LOCATION l ON l.LOCATION_ID = f.LOCATION_ID
+JOIN WEATHER_VARIABLE v ON v.VARIABLE_ID = f.VARIABLE_ID
+JOIN OBSERVATION o
+  ON o.STATION_ID = l.STATION_ID
+ AND o.VARIABLE_ID = f.VARIABLE_ID
+ AND o.OBSERVED_AT = f.VALID_AT
+WHERE v.CODE = 'PRECIPITATION_1H'
+GROUP BY f.LEAD_TIME_HOURS
+ORDER BY f.LEAD_TIME_HOURS;
+
+-- Q2: determine if missing precipitation is persistent across months, or
+-- concentrated in only a few events; compare the 4- to 7-day forecasts.
+SELECT
+    EXTRACT(MONTH FROM f.VALID_AT) AS MONTH,
+    f.LEAD_TIME_HOURS / 24 AS FORECAST_DAY,
+    COUNT(*) AS MATCHED_HOURS,
+    ROUND(SUM(f.PREDICTED_VALUE), 1) AS FORECAST_SUM_MM,
+    ROUND(SUM(o.OBSERVED_VALUE), 1) AS OBSERVED_SUM_MM,
+    SUM(CASE WHEN f.PREDICTED_VALUE >= 0.1 THEN 1 ELSE 0 END) AS FORECAST_WET_HOURS,
+    ROUND(MAX(f.PREDICTED_VALUE), 3) AS MAX_FORECAST_MM
+FROM FORECAST_VALUE f
+JOIN FORECAST_LOCATION l ON l.LOCATION_ID = f.LOCATION_ID
+JOIN WEATHER_VARIABLE v ON v.VARIABLE_ID = f.VARIABLE_ID
+JOIN OBSERVATION o
+  ON o.STATION_ID = l.STATION_ID
+ AND o.VARIABLE_ID = f.VARIABLE_ID
+ AND o.OBSERVED_AT = f.VALID_AT
+WHERE v.CODE = 'PRECIPITATION_1H'
+  AND f.LEAD_TIME_HOURS IN (24, 96, 120, 144, 168)
+GROUP BY EXTRACT(MONTH FROM f.VALID_AT), f.LEAD_TIME_HOURS
+ORDER BY MONTH, FORECAST_DAY;

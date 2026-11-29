@@ -1,0 +1,842 @@
+```
+========== 01. A 10 legmagasabb mert homerseklet (>= 30 C) ==========
+[
+  {
+    station: 'szeged',
+    time: ISODate('2025-06-26T14:00:00.000Z'),
+    values: {
+      temperature_2m: 37.7
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-06-26T13:00:00.000Z'),
+    values: {
+      temperature_2m: 37.6
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-08-10T15:00:00.000Z'),
+    values: {
+      temperature_2m: 37.6
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-06-26T15:00:00.000Z'),
+    values: {
+      temperature_2m: 37.4
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-08-10T14:00:00.000Z'),
+    values: {
+      temperature_2m: 37.4
+    }
+  },
+  {
+    station: 'budapest',
+    time: ISODate('2025-06-26T14:00:00.000Z'),
+    values: {
+      temperature_2m: 37.3
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-08-10T13:00:00.000Z'),
+    values: {
+      temperature_2m: 37.3
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-08-10T16:00:00.000Z'),
+    values: {
+      temperature_2m: 37.3
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-07-26T12:00:00.000Z'),
+    values: {
+      temperature_2m: 37
+    }
+  },
+  {
+    station: 'szeged',
+    time: ISODate('2025-07-26T13:00:00.000Z'),
+    values: {
+      temperature_2m: 37
+    }
+  }
+]
+
+========== 02. Hianyzo szelsebesseg-meresek Miskolcon (elso 15) ==========
+Hianyzo orak osszesen: 197
+[
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T08:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T09:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T10:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T11:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T12:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T13:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T14:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T15:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T16:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T17:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T18:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T19:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T20:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T21:00:00.000Z')
+  },
+  {
+    station: 'miskolc',
+    time: ISODate('2025-04-16T22:00:00.000Z')
+  }
+]
+
+========== 03. Eves atlaghomerseklet allomasonkent ==========
+[
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    avg_temperature_c: 13.14
+  },
+  {
+    sample_count: 8752,
+    station: 'debrecen',
+    avg_temperature_c: 12.13
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    avg_temperature_c: 11.62
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    avg_temperature_c: 11.59
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    avg_temperature_c: 13.81
+  }
+]
+
+========== 04. Sopron havi atlaghomerseklete (UTC) ==========
+[
+  {
+    sample_count: 744,
+    month: 1,
+    avg_temperature_c: 2.18
+  },
+  {
+    sample_count: 672,
+    month: 2,
+    avg_temperature_c: 1.71
+  },
+  {
+    sample_count: 744,
+    month: 3,
+    avg_temperature_c: 8.44
+  },
+  {
+    sample_count: 720,
+    month: 4,
+    avg_temperature_c: 12.81
+  },
+  {
+    sample_count: 744,
+    month: 5,
+    avg_temperature_c: 13.88
+  },
+  {
+    sample_count: 720,
+    month: 6,
+    avg_temperature_c: 21.85
+  },
+  {
+    sample_count: 744,
+    month: 7,
+    avg_temperature_c: 21.27
+  },
+  {
+    sample_count: 744,
+    month: 8,
+    avg_temperature_c: 21.26
+  },
+  {
+    sample_count: 720,
+    month: 9,
+    avg_temperature_c: 17.32
+  },
+  {
+    sample_count: 744,
+    month: 10,
+    avg_temperature_c: 10.86
+  },
+  {
+    sample_count: 720,
+    month: 11,
+    avg_temperature_c: 4.86
+  },
+  {
+    sample_count: 744,
+    month: 12,
+    avg_temperature_c: 2.02
+  }
+]
+
+========== 05. Legmagasabb mert oras atlagos szelsebesseg allomasonkent ==========
+[
+  {
+    _id: 'sopron',
+    sample_count: 8760,
+    max_wind_kmh: 45
+  },
+  {
+    _id: 'budapest',
+    sample_count: 8760,
+    max_wind_kmh: 43.56
+  },
+  {
+    _id: 'debrecen',
+    sample_count: 8751,
+    max_wind_kmh: 43.2
+  },
+  {
+    _id: 'szeged',
+    sample_count: 8760,
+    max_wind_kmh: 34.92
+  },
+  {
+    _id: 'miskolc',
+    sample_count: 8563,
+    max_wind_kmh: 25.92
+  }
+]
+
+========== 06. Legalabb 0.1 mm csapadeku orak szama allomasonkent ==========
+[
+  {
+    _id: 'miskolc',
+    wet_hours: 585
+  },
+  {
+    _id: 'sopron',
+    wet_hours: 581
+  },
+  {
+    _id: 'szeged',
+    wet_hours: 464
+  },
+  {
+    _id: 'debrecen',
+    wet_hours: 457
+  },
+  {
+    _id: 'budapest',
+    wet_hours: 430
+  }
+]
+
+========== 07. Atlagos elorejelzett homerseklet allomasonkent, 1-7. nap ==========
+[
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 1,
+    avg_temperature_c: 13.71
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 2,
+    avg_temperature_c: 13.75
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 3,
+    avg_temperature_c: 13.73
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 4,
+    avg_temperature_c: 13.8
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 5,
+    avg_temperature_c: 13.89
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 6,
+    avg_temperature_c: 13.95
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 7,
+    avg_temperature_c: 13.98
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 1,
+    avg_temperature_c: 12.72
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 2,
+    avg_temperature_c: 12.83
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 3,
+    avg_temperature_c: 12.79
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 4,
+    avg_temperature_c: 12.86
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 5,
+    avg_temperature_c: 12.9
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 6,
+    avg_temperature_c: 13.01
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 7,
+    avg_temperature_c: 13.01
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 1,
+    avg_temperature_c: 12.06
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 2,
+    avg_temperature_c: 12.14
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 3,
+    avg_temperature_c: 12.06
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 4,
+    avg_temperature_c: 12.12
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 5,
+    avg_temperature_c: 12.24
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 6,
+    avg_temperature_c: 12.29
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 7,
+    avg_temperature_c: 12.27
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 1,
+    avg_temperature_c: 11.94
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 2,
+    avg_temperature_c: 12
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 3,
+    avg_temperature_c: 11.96
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 4,
+    avg_temperature_c: 12
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 5,
+    avg_temperature_c: 12.1
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 6,
+    avg_temperature_c: 12.13
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 7,
+    avg_temperature_c: 12.14
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 1,
+    avg_temperature_c: 13.74
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 2,
+    avg_temperature_c: 13.86
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 3,
+    avg_temperature_c: 13.83
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 4,
+    avg_temperature_c: 13.86
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 5,
+    avg_temperature_c: 13.92
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 6,
+    avg_temperature_c: 13.96
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 7,
+    avg_temperature_c: 14.03
+  }
+]
+
+========== 08. Csapadek-elorejelzesi osszeg allomasonkent az 1-4. napra ==========
+[
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 1,
+    forecast_total_mm: 448
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 2,
+    forecast_total_mm: 472.2
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 3,
+    forecast_total_mm: 402.3
+  },
+  {
+    sample_count: 8760,
+    station: 'budapest',
+    lead_days: 4,
+    forecast_total_mm: 326.3
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 1,
+    forecast_total_mm: 393.6
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 2,
+    forecast_total_mm: 325.9
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 3,
+    forecast_total_mm: 380.2
+  },
+  {
+    sample_count: 8760,
+    station: 'debrecen',
+    lead_days: 4,
+    forecast_total_mm: 323.4
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 1,
+    forecast_total_mm: 475
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 2,
+    forecast_total_mm: 498.8
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 3,
+    forecast_total_mm: 512.5
+  },
+  {
+    sample_count: 8760,
+    station: 'miskolc',
+    lead_days: 4,
+    forecast_total_mm: 424.1
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 1,
+    forecast_total_mm: 501.9
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 2,
+    forecast_total_mm: 480.3
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 3,
+    forecast_total_mm: 469.7
+  },
+  {
+    sample_count: 8760,
+    station: 'sopron',
+    lead_days: 4,
+    forecast_total_mm: 354
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 1,
+    forecast_total_mm: 360.3
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 2,
+    forecast_total_mm: 379.8
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 3,
+    forecast_total_mm: 401.1
+  },
+  {
+    sample_count: 8760,
+    station: 'szeged',
+    lead_days: 4,
+    forecast_total_mm: 310.7
+  }
+]
+
+========== 09. Elorejelzesek szama, allomasnevvel ($lookup) ==========
+[
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 1
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 2
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 3
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 4
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 5
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 6
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Budapest belterület',
+    lead_days: 7
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 1
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 2
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 3
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 4
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 5
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 6
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Debrecen repülőtér',
+    lead_days: 7
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 1
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 2
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 3
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 4
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 5
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 6
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Miskolc Diósgyőr',
+    lead_days: 7
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 1
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 2
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 3
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 4
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 5
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 6
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Sopron Kuruc-domb',
+    lead_days: 7
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 1
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 2
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 3
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 4
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 5
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 6
+  },
+  {
+    forecast_count: 8760,
+    station_name: 'Szeged belterület',
+    lead_days: 7
+  }
+]
+
+========== 10. Sopron homerseklet-elorejelzes MAE, 1-7. nap ==========
+[
+  {
+    sample_count: 8760,
+    lead_days: 1,
+    mae_c: 1.475
+  },
+  {
+    sample_count: 8760,
+    lead_days: 2,
+    mae_c: 1.624
+  },
+  {
+    sample_count: 8760,
+    lead_days: 3,
+    mae_c: 1.775
+  },
+  {
+    sample_count: 8760,
+    lead_days: 4,
+    mae_c: 1.94
+  },
+  {
+    sample_count: 8760,
+    lead_days: 5,
+    mae_c: 2.143
+  },
+  {
+    sample_count: 8760,
+    lead_days: 6,
+    mae_c: 2.42
+  },
+  {
+    sample_count: 8760,
+    lead_days: 7,
+    mae_c: 2.699
+  }
+]
+```

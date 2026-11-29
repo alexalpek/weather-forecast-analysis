@@ -1,0 +1,109 @@
+-- Projektmunka I: post-import verification, 2025, 5 Hungarian stations.
+-- PLANNED QUERIES - do not mark as executed until the user runs them.
+-- Required: run src.database.seed_station_locations, import_observations,
+-- and import_forecasts --dataset all first.
+-- UTC is represented by Oracle TIMESTAMP without timezone.
+
+-- 1) List registered stations with original station coordinates and GFS grid.
+SELECT st.STATION_CODE,
+       st.NAME AS STATION_NAME,
+       st.LATITUDE AS STATION_LATITUDE,
+       st.LONGITUDE AS STATION_LONGITUDE,
+       m.API_CODE AS MODEL_CODE,
+       loc.GRID_LATITUDE,
+       loc.GRID_LONGITUDE,
+       loc.RESPONSE_ELEVATION_M
+FROM WEATHER_STATION st
+JOIN DATA_SOURCE ds ON ds.DATA_SOURCE_ID = st.DATA_SOURCE_ID
+LEFT JOIN FORECAST_LOCATION loc ON loc.STATION_ID = st.STATION_ID
+LEFT JOIN FORECAST_MODEL m ON m.MODEL_ID = loc.MODEL_ID
+WHERE ds.CODE = 'HUNGAROMET'
+  AND st.STATION_CODE IN ('13704','44121','64711','58102','52744')
+ORDER BY st.STATION_CODE, loc.LOCATION_ID;
+
+-- 2) Observations in 2025: five stations * four variables.
+-- Expected counts, in station order Sopron/Budapest/Debrecen/Szeged/Miskolc:
+-- Sopron:   t 8760, rain 8749, RH 8760, wind 8760
+-- Budapest: all 8760
+-- Debrecen: t 8752, rain 8760, RH 8752, wind 8751
+-- Szeged:   all 8760
+-- Miskolc:  t/rain/RH 8760, wind 8563
+-- Expected total OBSERVATION rows for 2025: 174967.
+SELECT st.STATION_CODE,
+       st.NAME,
+       v.CODE AS VARIABLE_CODE,
+       COUNT(o.OBSERVATION_ID) AS OBSERVATION_COUNT
+FROM WEATHER_STATION st
+JOIN DATA_SOURCE ds ON ds.DATA_SOURCE_ID = st.DATA_SOURCE_ID
+CROSS JOIN WEATHER_VARIABLE v
+LEFT JOIN OBSERVATION o
+       ON o.STATION_ID = st.STATION_ID
+      AND o.VARIABLE_ID = v.VARIABLE_ID
+      AND o.OBSERVED_AT >= TIMESTAMP '2025-01-01 00:00:00'
+      AND o.OBSERVED_AT <  TIMESTAMP '2026-01-01 00:00:00'
+WHERE ds.CODE = 'HUNGAROMET'
+  AND st.STATION_CODE IN ('13704','44121','64711','58102','52744')
+  AND v.CODE IN ('TEMPERATURE_2M','PRECIPITATION_1H',
+                 'RELATIVE_HUMIDITY_2M','WIND_SPEED_10M')
+GROUP BY st.STATION_CODE, st.NAME, v.CODE
+ORDER BY st.STATION_CODE, v.CODE;
+
+-- 3) Forecast rows: five stations * four variables * seven horizons.
+-- Expected: 8760 per station/variable/horizon, 1226400 in total
+-- provided all 28 Open-Meteo series per station are complete.
+SELECT st.STATION_CODE,
+       v.CODE AS VARIABLE_CODE,
+       f.LEAD_TIME_HOURS / 24 AS FORECAST_DAY,
+       COUNT(*) AS FORECAST_COUNT
+FROM FORECAST_VALUE f
+JOIN FORECAST_LOCATION loc ON loc.LOCATION_ID = f.LOCATION_ID
+JOIN WEATHER_STATION st ON st.STATION_ID = loc.STATION_ID
+JOIN WEATHER_VARIABLE v ON v.VARIABLE_ID = f.VARIABLE_ID
+JOIN FORECAST_MODEL m ON m.MODEL_ID = loc.MODEL_ID
+JOIN DATA_SOURCE md ON md.DATA_SOURCE_ID = m.DATA_SOURCE_ID
+WHERE st.STATION_CODE IN ('13704','44121','64711','58102','52744')
+  AND md.CODE = 'OPEN_METEO'
+  AND m.API_CODE = 'ncep_gfs_global'
+  AND f.VALID_AT >= TIMESTAMP '2025-01-01 00:00:00'
+  AND f.VALID_AT <  TIMESTAMP '2026-01-01 00:00:00'
+GROUP BY st.STATION_CODE, v.CODE, f.LEAD_TIME_HOURS
+ORDER BY st.STATION_CODE, v.CODE, f.LEAD_TIME_HOURS;
+
+-- 4) Exact hourly observation/forecast matches; no accidental cross-station join.
+-- Expected missing pairs from observation gaps: 233 * 7 = 1631,
+-- assuming each forecast has 8760 values for every variable and horizon.
+SELECT st.STATION_CODE,
+       v.CODE AS VARIABLE_CODE,
+       COUNT(*) AS FORECAST_COUNT,
+       COUNT(o.OBSERVATION_ID) AS MATCHED_COUNT,
+       COUNT(*) - COUNT(o.OBSERVATION_ID) AS UNMATCHED_COUNT
+FROM FORECAST_VALUE f
+JOIN FORECAST_LOCATION loc ON loc.LOCATION_ID = f.LOCATION_ID
+JOIN WEATHER_STATION st ON st.STATION_ID = loc.STATION_ID
+JOIN WEATHER_VARIABLE v ON v.VARIABLE_ID = f.VARIABLE_ID
+JOIN FORECAST_MODEL m ON m.MODEL_ID = loc.MODEL_ID
+JOIN DATA_SOURCE md ON md.DATA_SOURCE_ID = m.DATA_SOURCE_ID
+LEFT JOIN OBSERVATION o
+       ON o.STATION_ID = st.STATION_ID
+      AND o.VARIABLE_ID = f.VARIABLE_ID
+      AND o.OBSERVED_AT = f.VALID_AT
+WHERE st.STATION_CODE IN ('13704','44121','64711','58102','52744')
+  AND md.CODE = 'OPEN_METEO'
+  AND m.API_CODE = 'ncep_gfs_global'
+  AND f.VALID_AT >= TIMESTAMP '2025-01-01 00:00:00'
+  AND f.VALID_AT <  TIMESTAMP '2026-01-01 00:00:00'
+GROUP BY st.STATION_CODE, v.CODE
+ORDER BY st.STATION_CODE, v.CODE;
+
+-- 5) Miskolc wind gaps by month (in 2025), expected 197 missing total.
+SELECT EXTRACT(MONTH FROM o.OBSERVED_AT) AS MONTH_NO,
+       COUNT(*) AS AVAILABLE_WIND_HOURS
+FROM OBSERVATION o
+JOIN WEATHER_STATION st ON st.STATION_ID = o.STATION_ID
+JOIN WEATHER_VARIABLE v ON v.VARIABLE_ID = o.VARIABLE_ID
+WHERE st.STATION_CODE = '52744'
+  AND v.CODE = 'WIND_SPEED_10M'
+  AND o.OBSERVED_AT >= TIMESTAMP '2025-01-01 00:00:00'
+  AND o.OBSERVED_AT <  TIMESTAMP '2026-01-01 00:00:00'
+GROUP BY EXTRACT(MONTH FROM o.OBSERVED_AT)
+ORDER BY MONTH_NO;
